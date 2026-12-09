@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "EM2D"
+version = "0.1.0"
+description = "Two-dimensional electromagnetic line-source modelling in layered VTI media"
+authors = [
+    {name = "Qinhan Ren"},
+    {name = "Hengxin Ren"},
+    {name = "Xu-zhen Zheng"},
+    {name = "Peng Han"},
+    {name = "Xiaofei Chen"},
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "numba==0.65.1",
+    "libdlf==0.3.0",
+]
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+reference = ["empymod==2.6.1"]
+
+[project.urls]
+"Original EM2D source license" = "https://www.apache.org/licenses/LICENSE-2.0"
+
+[project.scripts]
+em2d = "em2d.__main__:main"
+em2d-matlab = "em2d.cpu.solve_matlab:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["em2d", "em2d.empymod", "em2d.cuda", "em2d.cpu"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"em2d.empymod" = "src/em2d/2D-empymod"
+"em2d.cuda" = "src/em2d/EM2D_CUDA"
+"em2d.cpu" = "src/em2d/EM2D_CPU"
+
+[tool.setuptools.package-data]
+"em2d.cuda" = ["kernels/*.cu", "data/*.txt", "data/*.npy", "data/*.bin"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["E741"]
